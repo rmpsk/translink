@@ -35,14 +35,7 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="offer-label">
-            <span>Скидка <strong>10%</strong> на группы от 40 человек!</span>
-          </p>
           <h1>Корпоративное обучение иностранным языкам и soft skills</h1>
-          <p class="hero-description"><strong>ТрансЛинк Образование</strong> – это обучающий центр, созданный на базе ведущего бюро переводов, что позволяет использовать собственные «живые» глоссарии, созданные опытными лингвистами.</p>
-          <div class="hero-buttons">
-            <a class="button button-primary" href="https://education-links.com/">ПОЛУЧИТЬ ПРЕДЛОЖЕНИЕ</a>
-          </div>
         </div>
 
         <div class="hero-visual">
@@ -180,37 +173,236 @@
 
     <section class="teachers section section-blue">
       <div class="container">
-        <header class="section-header teachers-header">
-          <h2>Преподавательский состав</h2>
-          <p>Мы продолжаем работать с нашим выдающимся преподавательским составом.</p>
-          <p>Познакомьтесь с нашими преподавателями</p>
+        <header class="section-header section-header-row teachers-header">
+          <div class="teachers-heading-copy">
+            <h2>Преподавательский состав</h2>
+            <p>Эксперты с многолетним опытом, международными сертификатами и живым интересом к своему делу.</p>
+          </div>
+          <div class="teacher-controls" aria-label="Управление слайдером преподавателей">
+            <button class="review-button teacher-button teacher-prev" type="button" aria-label="Предыдущий преподаватель">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <button class="review-button teacher-button teacher-next" type="button" aria-label="Следующий преподаватель">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
         </header>
 
-        <div class="teacher-grid">
-          <a class="teacher-card" href="https://e-learning.t-link.ru/user/profile.php?id=3">
-            <div class="teacher-photo teacher-placeholder"><img src="assets/teachers/mascot-placeholder.svg" alt="Daria Palchina"></div><h3>Daria Palchina</h3>
-          </a>
-          <a class="teacher-card" href="https://e-learning.t-link.ru/user/profile.php?id=6">
-            <div class="teacher-photo"><img src="assets/teachers/julia-pankina.png" alt="Julia Pankina"></div><h3>Julia Pankina</h3>
-          </a>
-          <a class="teacher-card" href="https://e-learning.t-link.ru/user/profile.php?id=11">
-            <div class="teacher-photo"><img src="assets/teachers/elizaveta-telegina.png" alt="Elizaveta Telegina"></div><h3>Elizaveta Telegina</h3>
-          </a>
-          <a class="teacher-card" href="https://e-learning.t-link.ru/user/profile.php?id=12">
-            <div class="teacher-photo"><img src="assets/teachers/vera-kulikova.png" alt="Vera Kulikova"></div><h3>Vera Kulikova</h3>
-          </a>
-          <a class="teacher-card" href="https://e-learning.t-link.ru/user/profile.php?id=15">
-            <div class="teacher-photo"><img src="assets/teachers/david-toran.png" alt="David Toran"></div><h3>David Toran</h3>
-          </a>
-          <a class="teacher-card" href="https://e-learning.t-link.ru/user/profile.php?id=16">
-            <div class="teacher-photo"><img src="assets/teachers/mambepa-devante.png" alt="Mambepa Devante"></div><h3>Mambepa Devante</h3>
-          </a>
-          <a class="teacher-card" href="https://e-learning.t-link.ru/user/profile.php?id=18">
-            <div class="teacher-photo teacher-placeholder"><img src="assets/teachers/mascot-placeholder.svg" alt="Nour Mostafa"></div><h3>Nour Mostafa</h3>
-          </a>
-          <a class="teacher-card" href="https://e-learning.t-link.ru/user/profile.php?id=65">
-            <div class="teacher-photo"><img src="assets/teachers/oksana-kurenya.png" alt="Oksana Kurenya"></div><h3>Oksana Kurenya</h3>
-          </a>
+        <div class="teacher-carousel">
+          <div class="teacher-viewport" id="teachers-carousel" tabindex="0" role="region" aria-roledescription="карусель" aria-label="Преподаватели">
+            <div class="teacher-track">
+              <article class="teacher-card" role="group" aria-label="Оксана Куреня, 1 из 8">
+                <img class="teacher-photo" src="assets/teachers/oksana-kurenya-profile.jpeg" alt="Оксана Куреня" style="--teacher-photo-position: center 34%">
+                <div class="teacher-overlay">
+                  <div class="teacher-summary">
+                    <div>
+                      <p class="teacher-role">Академический директор</p>
+                      <h3>Оксана Куреня</h3>
+                    </div>
+                    <button class="teacher-details-toggle" type="button" aria-expanded="false">
+                      <span>Подробнее</span>
+                      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                    </button>
+                  </div>
+                  <div class="teacher-details">
+                    <p>Академический директор «Транслинк-Образование». Кандидат филологических наук, MBA, более 20 лет в образовании, автор более 100 научных и методических работ.</p>
+                    <p>Область научных и методических интересов: диалектология английского языка, сравнительно-историческое языкознание, социолингвистика, межкультурная коммуникация, психология обучения, применение ИИ-инструментов в обучении.</p>
+                    <p class="teacher-quote">«Человек остается молодым, пока продолжает учиться».</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="teacher-card" role="group" aria-label="Анна Мазаева, 2 из 8">
+                <img class="teacher-photo" src="assets/teachers/anna-mazaeva.jpeg" alt="Анна Мазаева" style="--teacher-photo-position: center 31%">
+                <div class="teacher-overlay">
+                  <div class="teacher-summary">
+                    <div>
+                      <p class="teacher-role">Английский и французский языки</p>
+                      <h3>Анна Мазаева</h3>
+                    </div>
+                    <button class="teacher-details-toggle" type="button" aria-expanded="false">
+                      <span>Подробнее</span>
+                      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                    </button>
+                  </div>
+                  <div class="teacher-details">
+                    <p>Опыт преподавания английского и французского языков более 20 лет. Выпускница Академии ФСБ по специальности «Перевод и переводоведение».</p>
+                    <p><strong>Сертификаты:</strong></p>
+                    <ul>
+                      <li>TKT (Teaching Knowledge Test), все модули</li>
+                      <li>CAE</li>
+                    </ul>
+                    <p><strong>Преподаваемые курсы:</strong></p>
+                    <ul>
+                      <li>Общий курс английского языка</li>
+                      <li>Общий курс французского языка</li>
+                      <li>Специализированные программы бизнес-английского и французского языков</li>
+                    </ul>
+                    <p class="teacher-quote">Работаю со всеми возрастными группами и уровнями.</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="teacher-card" role="group" aria-label="Галина Асонова, 3 из 8">
+                <img class="teacher-photo" src="assets/teachers/galina-asonova.jpeg" alt="Галина Асонова" style="--teacher-photo-position: center 24%">
+                <div class="teacher-overlay">
+                  <div class="teacher-summary">
+                    <div>
+                      <p class="teacher-role">Русский язык как иностранный</p>
+                      <h3>Галина Асонова</h3>
+                    </div>
+                    <button class="teacher-details-toggle" type="button" aria-expanded="false">
+                      <span>Подробнее</span>
+                      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                    </button>
+                  </div>
+                  <div class="teacher-details">
+                    <p>Преподаватель русского языка как иностранного. Опыт работы более 15 лет. Выпускница Государственного института русского языка им. А. С. Пушкина. Магистр филологии в сфере русского языка как иностранного.</p>
+                    <p>Владеет английским, итальянским и французским языками.</p>
+                    <p><strong>Преподаваемые курсы:</strong></p>
+                    <ul>
+                      <li>Разговорный русский язык как иностранный, уровни А1–Б2</li>
+                      <li>Деловой русский язык как иностранный, уровни А1–С2</li>
+                      <li>Грамматика и специальная лексика, уровни А1–Б2</li>
+                      <li>Подготовка к экзаменам на РВП и ВНЖ</li>
+                    </ul>
+                    <p class="teacher-quote">Стремлюсь помогать студентам достигать успехов в общении на русском языке.</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="teacher-card" role="group" aria-label="Екатерина Семянина, 4 из 8">
+                <img class="teacher-photo" src="assets/teachers/ekaterina-semyanina.jpeg" alt="Екатерина Семянина" style="--teacher-photo-position: center 28%">
+                <div class="teacher-overlay">
+                  <div class="teacher-summary">
+                    <div>
+                      <p class="teacher-role">Английский язык</p>
+                      <h3>Екатерина Семянина</h3>
+                    </div>
+                    <button class="teacher-details-toggle" type="button" aria-expanded="false">
+                      <span>Подробнее</span>
+                      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                    </button>
+                  </div>
+                  <div class="teacher-details">
+                    <p>Профессиональный преподаватель английского языка с опытом более 20 лет.</p>
+                    <p><strong>Преподаваемые курсы:</strong></p>
+                    <ul>
+                      <li>Общий английский</li>
+                      <li>Академический английский</li>
+                      <li>Английский язык для специальных целей</li>
+                    </ul>
+                    <p>Работает над всеми аспектами языка. Особое внимание уделяет произношению, постепенному усвоению и естественному запоминанию лексики.</p>
+                    <p class="teacher-quote">Считаю важным сделать каждый урок особым этапом в цепочке обучения, а сам процесс — эффективным и приносящим удовольствие.</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="teacher-card" role="group" aria-label="Наталья Славинская, 5 из 8">
+                <img class="teacher-photo" src="assets/teachers/natalya-slavinskaya.jpeg" alt="Наталья Славинская" style="--teacher-photo-position: center 23%">
+                <div class="teacher-overlay">
+                  <div class="teacher-summary">
+                    <div>
+                      <p class="teacher-role">Английский язык и методика</p>
+                      <h3>Наталья Славинская</h3>
+                    </div>
+                    <button class="teacher-details-toggle" type="button" aria-expanded="false">
+                      <span>Подробнее</span>
+                      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                    </button>
+                  </div>
+                  <div class="teacher-details">
+                    <p>Окончила магистратуру по направлению «Современные технологии обучения иностранным языкам». Дипломированный преподаватель английского языка и методист с более чем 14-летним опытом работы.</p>
+                    <p>Специализация — педагогический дизайн, проектное обучение и обучение через опыт и задачи. Разработчик курсов по общему и бизнес-английскому, а также по публичным выступлениям.</p>
+                    <p><strong>Сертификаты:</strong> CELTA, TEFL.</p>
+                    <p class="teacher-quote">Язык изучается через живое общение и реальные задачи. Грамматика становится понятной и помогает свободно говорить.</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="teacher-card" role="group" aria-label="Соколова Ольга, 6 из 8">
+                <img class="teacher-photo" src="assets/teachers/olga-sokolova.jpeg" alt="Соколова Ольга" style="--teacher-photo-position: center 25%">
+                <div class="teacher-overlay">
+                  <div class="teacher-summary">
+                    <div>
+                      <p class="teacher-role">Английский язык</p>
+                      <h3>Соколова Ольга</h3>
+                    </div>
+                    <button class="teacher-details-toggle" type="button" aria-expanded="false">
+                      <span>Подробнее</span>
+                      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                    </button>
+                  </div>
+                  <div class="teacher-details">
+                    <p>Опыт преподавания английского языка более 20 лет. Филолог по специальности «Зарубежная филология и иностранная литература».</p>
+                    <p><strong>Сертификат:</strong> FCE.</p>
+                    <p><strong>Преподаваемые курсы:</strong></p>
+                    <ul>
+                      <li>Общий английский</li>
+                      <li>Деловой английский</li>
+                      <li>Английский для специальных целей</li>
+                    </ul>
+                    <p>Постоянно изучает методологию и когнитивную нейронауку, создавая гибкий и эффективный путь обучения.</p>
+                    <p class="teacher-quote">Люблю подбирать инструменты под разных учащихся и провожу тренировки запоминания и концентрации.</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="teacher-card" role="group" aria-label="Юлия Панькина, 7 из 8">
+                <img class="teacher-photo" src="assets/teachers/yulia-pankina-profile.jpeg" alt="Юлия Панькина" style="--teacher-photo-position: center 24%">
+                <div class="teacher-overlay">
+                  <div class="teacher-summary">
+                    <div>
+                      <p class="teacher-role">Деловой и профессиональный английский</p>
+                      <h3>Юлия Панькина</h3>
+                    </div>
+                    <button class="teacher-details-toggle" type="button" aria-expanded="false">
+                      <span>Подробнее</span>
+                      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                    </button>
+                  </div>
+                  <div class="teacher-details">
+                    <p>Дипломированный преподаватель английского языка с 15-летним стажем. Глубокие знания в области андрагогики и эвтагогики, многолетний опыт преподавания взрослым.</p>
+                    <p>Учитель английского языка, педагог-исследователь, диплом аспиранта по педагогическим наукам.</p>
+                    <p><strong>Преподаваемые курсы:</strong></p>
+                    <ul>
+                      <li>Деловой английский</li>
+                      <li>Английский для специальных целей: Management, Finance, Medicine, Gas &amp; Oil Industry, Wind Power, Nuclear Power, Legal, Logistics</li>
+                    </ul>
+                    <p class="teacher-quote">Вместе со слушателями организуем очные business breakfasts для практики общения и поддержания мотивации.</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="teacher-card" role="group" aria-label="Юлия Федоритенко, 8 из 8">
+                <img class="teacher-photo" src="assets/teachers/yulia-fedoritenko.jpeg" alt="Юлия Федоритенко" style="--teacher-photo-position: center 22%">
+                <div class="teacher-overlay">
+                  <div class="teacher-summary">
+                    <div>
+                      <p class="teacher-role">Английский и межкультурная коммуникация</p>
+                      <h3>Юлия Федоритенко</h3>
+                    </div>
+                    <button class="teacher-details-toggle" type="button" aria-expanded="false">
+                      <span>Подробнее</span>
+                      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                    </button>
+                  </div>
+                  <div class="teacher-details">
+                    <p>Магистр международных отношений с отличием, Санкт-Петербургский государственный университет. Опыт работы 10 лет.</p>
+                    <p>Профессиональные интересы лежат в области изучения языков и их использования для эффективного общения между людьми из разных культур. Академический бэкграунд позволяет погружать студентов в контекст межкультурной коммуникации.</p>
+                    <p><strong>Преподаваемые курсы:</strong></p>
+                    <ul>
+                      <li>Общий английский</li>
+                      <li>Деловой английский</li>
+                      <li>Академический английский</li>
+                      <li>Подготовка к международным экзаменам</li>
+                    </ul>
+                    <p class="teacher-quote">Помогаю студентам приобрести языковые навыки для учебы, работы за рубежом и расширения личных и профессиональных горизонтов.</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
         </div>
       </div>
     </section>

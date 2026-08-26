@@ -271,28 +271,6 @@ blockquote {
   padding: 62px 0 68px;
 }
 
-.offer-label {
-  width: fit-content;
-  min-height: 50px;
-  display: inline-flex;
-  align-items: center;
-  margin-bottom: 26px;
-  padding: 5px 17px;
-  color: #577d00;
-  border: 1px solid rgba(111, 157, 0, 0.34);
-  border-radius: 999px;
-  background: linear-gradient(90deg, #eff9d2, #f7fce9);
-  box-shadow: 0 10px 24px rgba(111, 157, 0, 0.1);
-  font-size: 15px;
-  font-weight: 740;
-}
-
-.offer-label strong {
-  color: var(--navy);
-  font-size: 19px;
-  font-weight: 820;
-}
-
 .hero h1 {
   max-width: 740px;
   margin-bottom: 25px;
@@ -301,25 +279,6 @@ blockquote {
   font-weight: 780;
   line-height: 1.08;
   letter-spacing: -0.048em;
-}
-
-.hero-description {
-  max-width: 650px;
-  margin-bottom: 31px;
-  color: #3f596d;
-  font-size: 18px;
-  line-height: 1.62;
-}
-
-.hero-description strong {
-  color: var(--blue-deep);
-  font-weight: 780;
-}
-
-.hero-buttons {
-  display: flex;
-  align-items: center;
-  gap: 13px;
 }
 
 .button {
@@ -337,19 +296,6 @@ blockquote {
 
 .button:hover {
   transform: translateY(-2px);
-}
-
-.button-primary {
-  min-height: 54px;
-  padding-inline: 27px;
-  color: var(--white);
-  background: var(--blue);
-  box-shadow: 0 11px 24px rgba(21, 154, 194, 0.22);
-}
-
-.button-primary:hover {
-  background: var(--blue-deep);
-  box-shadow: 0 14px 28px rgba(8, 125, 164, 0.27);
 }
 
 .hero-visual {
@@ -802,80 +748,275 @@ blockquote {
   transform: scale(1.04);
 }
 
+.teachers {
+  overflow: hidden;
+}
+
 .teachers-header {
-  margin-bottom: 42px;
+  align-items: flex-end;
+  margin-bottom: 34px;
+}
+
+.teachers-heading-copy {
+  min-width: 0;
 }
 
 .teachers-header p {
+  max-width: 820px;
   margin: 14px 0 0;
   color: var(--text);
   font-size: 16px;
 }
 
-.teachers-header p + p {
-  margin-top: 1px;
-  color: var(--blue-deep);
-  font-weight: 750;
+.teacher-controls {
+  display: flex;
+  gap: 10px;
+  padding-bottom: 4px;
+  flex: 0 0 auto;
 }
 
-.teacher-grid {
+.teacher-button {
+  background: rgba(255, 255, 255, 0.84);
+  box-shadow: 0 9px 22px rgba(7, 28, 61, 0.06);
+}
+
+.teacher-carousel {
+  position: relative;
+}
+
+.teacher-viewport {
+  overflow: hidden;
+  padding: 7px 2px 15px;
+  touch-action: pan-y;
+}
+
+.teacher-viewport:focus-visible,
+.teacher-details-toggle:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+.teacher-track {
+  width: 100%;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 17px;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 54px) / 4);
+  gap: 18px;
+  transition: transform 560ms cubic-bezier(0.22, 0.75, 0.28, 1);
+  will-change: transform;
+}
+
+.teacher-track.is-resetting {
+  transition: none;
 }
 
 .teacher-card {
+  position: relative;
+  height: 438px;
   min-width: 0;
-  padding: 10px 10px 18px;
+  overflow: hidden;
   border: 1px solid rgba(21, 154, 194, 0.2);
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.92);
-  transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+  border-radius: 22px;
+  background: #dfecef;
+  box-shadow: 0 13px 30px rgba(7, 28, 61, 0.08);
+  isolation: isolate;
+  transition: border-color 220ms ease, box-shadow 220ms ease;
 }
 
-.teacher-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(151, 202, 0, 0.6);
-  box-shadow: 0 16px 34px rgba(7, 28, 61, 0.08);
+.teacher-card:hover,
+.teacher-card.is-details-open {
+  border-color: rgba(151, 202, 0, 0.78);
+  box-shadow: 0 20px 42px rgba(7, 28, 61, 0.15);
 }
 
 .teacher-photo {
-  height: 238px;
-  overflow: hidden;
-  border-radius: 12px;
-  background: #e5edf0;
-}
-
-.teacher-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
-  filter: saturate(0.93) contrast(1.02);
-  transition: transform 260ms ease, filter 260ms ease;
+  object-position: var(--teacher-photo-position, center);
+  filter: saturate(0.92) contrast(1.02);
+  transition: transform 620ms cubic-bezier(0.22, 0.75, 0.28, 1), filter 300ms ease;
 }
 
-.teacher-card:hover .teacher-photo img {
-  transform: scale(1.035);
-  filter: saturate(1) contrast(1.02);
+.teacher-card:hover .teacher-photo,
+.teacher-card.is-details-open .teacher-photo {
+  transform: scale(1.045);
+  filter: saturate(1) contrast(1.03);
 }
 
-.teacher-placeholder {
-  background: linear-gradient(145deg, #f1f8dc, #dceef4);
+.teacher-overlay {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 13px;
+  padding: 19px 18px 17px;
+  color: var(--white);
+  background:
+    linear-gradient(180deg, rgba(7, 28, 61, 0.73) 0%, rgba(7, 28, 61, 0.9) 42%, rgba(7, 28, 61, 0.97) 100%);
+  -webkit-backdrop-filter: blur(9px) saturate(0.9);
+  backdrop-filter: blur(9px) saturate(0.9);
+  transform: translateY(calc(100% - 116px));
+  transition: transform 480ms cubic-bezier(0.22, 0.75, 0.28, 1), background 260ms ease;
 }
 
-.teacher-placeholder img {
-  object-fit: contain;
-  padding: 28px;
+.teacher-card.is-details-open .teacher-overlay {
+  transform: translateY(0);
+}
+
+.teacher-summary {
+  min-height: 80px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 10px;
+}
+
+.teacher-summary > div {
+  min-width: 0;
+}
+
+.teacher-role {
+  min-height: 2.7em;
+  margin: 0 0 5px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 10px;
+  font-weight: 720;
+  line-height: 1.35;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+  white-space: normal;
 }
 
 .teacher-card h3 {
-  margin: 16px 7px 0;
+  margin: 0;
   overflow-wrap: anywhere;
-  color: var(--navy);
-  font-size: 17px;
-  line-height: 1.3;
-  letter-spacing: -0.02em;
+  color: var(--white);
+  font-size: 18px;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+}
+
+.teacher-details-toggle {
+  min-width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 10px;
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.11);
+  cursor: pointer;
+  font: inherit;
+  transition: border-color 180ms ease, background 180ms ease;
+}
+
+.teacher-details-toggle:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.teacher-details-toggle span {
+  display: none;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 720;
+  letter-spacing: 0.04em;
+}
+
+.teacher-details-toggle svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  transition: transform 240ms ease;
+}
+
+.teacher-card.is-details-open .teacher-details-toggle svg {
+  transform: rotate(45deg);
+}
+
+.teacher-details {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 6px 3px 0;
+  opacity: 0;
+  scrollbar-color: rgba(151, 202, 0, 0.72) rgba(255, 255, 255, 0.1);
+  scrollbar-width: thin;
+  transform: translateY(12px);
+  transition: opacity 220ms ease, transform 340ms ease;
+}
+
+.teacher-card.is-details-open .teacher-details {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 100ms;
+}
+
+.teacher-details::-webkit-scrollbar {
+  width: 5px;
+}
+
+.teacher-details::-webkit-scrollbar-track {
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.teacher-details::-webkit-scrollbar-thumb {
+  border-radius: 99px;
+  background: rgba(151, 202, 0, 0.72);
+}
+
+.teacher-details p,
+.teacher-details li {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 12.5px;
+  line-height: 1.48;
+}
+
+.teacher-details p {
+  margin: 0 0 10px;
+}
+
+.teacher-details ul {
+  margin: -3px 0 11px;
+  padding-left: 18px;
+}
+
+.teacher-details li + li {
+  margin-top: 3px;
+}
+
+.teacher-details strong {
+  color: var(--white);
+}
+
+.teacher-details .teacher-quote {
+  margin-top: 14px;
+  padding-left: 11px;
+  color: rgba(255, 255, 255, 0.96);
+  border-left: 3px solid var(--green);
+  font-weight: 690;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .teacher-card:hover .teacher-overlay {
+    transform: translateY(0);
+  }
+
+  .teacher-card:hover .teacher-details {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 100ms;
+  }
 }
 
 .trial-cta {
@@ -1245,9 +1386,6 @@ blockquote {
     gap: 62px;
   }
 
-  .teacher-photo {
-    height: 220px;
-  }
 }
 
 @media (max-width: 1180px) {
@@ -1267,9 +1405,6 @@ blockquote {
     font-size: 18px;
   }
 
-  .teacher-photo {
-    height: 205px;
-  }
 }
 
 @media (max-width: 1000px) {
@@ -1293,10 +1428,6 @@ blockquote {
 
   .hero h1 {
     font-size: 44px;
-  }
-
-  .hero-description {
-    font-size: 17px;
   }
 
   .hero-visual {
@@ -1331,14 +1462,16 @@ blockquote {
   }
 
   .advantage-grid,
-  .program-grid,
-  .teacher-grid {
+  .program-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .teacher-photo {
-    height: auto;
-    aspect-ratio: 1 / 1;
+  .teacher-track {
+    grid-auto-columns: calc((100% - 18px) / 2);
+  }
+
+  .teacher-card {
+    height: 448px;
   }
 
   .trial-grid {
@@ -1664,33 +1797,11 @@ blockquote {
     padding: 24px 0 46px;
   }
 
-  .offer-label {
-    min-height: 44px;
-    margin-bottom: 20px;
-    padding: 5px 13px;
-    font-size: 13px;
-  }
-
-  .offer-label strong {
-    font-size: 17px;
-  }
-
   .hero h1 {
     margin-bottom: 20px;
     font-size: 36px;
     line-height: 1.1;
     letter-spacing: -0.04em;
-  }
-
-  .hero-description {
-    margin-bottom: 25px;
-    font-size: 16px;
-    line-height: 1.56;
-  }
-
-  .hero-buttons,
-  .hero-buttons .button {
-    width: 100%;
   }
 
   .hero-visual {
@@ -1831,26 +1942,39 @@ blockquote {
     font-size: 14px;
   }
 
-  .teacher-grid {
-    gap: 10px;
+  .teacher-controls {
+    padding-bottom: 0;
+  }
+
+  .teacher-track {
+    grid-auto-columns: calc(100% - 28px);
+    gap: 12px;
   }
 
   .teacher-card {
-    padding: 7px 7px 13px;
-    border-radius: 14px;
+    height: 480px;
+    border-radius: 19px;
   }
 
-  .teacher-photo {
-    border-radius: 9px;
+  .teacher-overlay {
+    padding: 18px 17px 16px;
   }
 
-  .teacher-placeholder img {
-    padding: 20px;
+  .teacher-details-toggle {
+    padding-inline: 11px;
+  }
+
+  .teacher-details-toggle span {
+    display: inline;
   }
 
   .teacher-card h3 {
-    margin: 11px 4px 0;
-    font-size: 14px;
+    font-size: 18px;
+  }
+
+  .teacher-details p,
+  .teacher-details li {
+    font-size: 13px;
   }
 
   .trial-mascot {
@@ -2020,8 +2144,16 @@ blockquote {
     height: 170px;
   }
 
-  .teacher-card h3 {
-    font-size: 13px;
+  .teacher-card {
+    height: 458px;
+  }
+
+  .teacher-track {
+    grid-auto-columns: calc(100% - 18px);
+  }
+
+  .teacher-details-toggle span {
+    display: none;
   }
 
   .trial-mascot {
@@ -2052,13 +2184,6 @@ blockquote {
     font-size: 29px;
   }
 
-  .offer-label {
-    font-size: 12px;
-  }
-
-  .offer-label strong {
-    font-size: 16px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
