@@ -916,16 +916,16 @@ blockquote {
   height: 100%;
   object-fit: cover;
   object-position: var(--teacher-photo-position, center);
-  filter: saturate(0.74) contrast(1.06) brightness(1.04) sepia(0.025);
-  transform: scale(var(--teacher-photo-scale, 1.05));
+  filter: saturate(0.92) contrast(1.03) brightness(1.02);
+  transform: scale(var(--teacher-photo-scale, 1));
   transform-origin: center var(--teacher-photo-focus-y, 50%);
   transition: transform 620ms cubic-bezier(0.22, 0.75, 0.28, 1), filter 300ms ease;
 }
 
 .teacher-card:hover .teacher-photo,
 .teacher-card.is-details-open .teacher-photo {
-  transform: scale(calc(var(--teacher-photo-scale, 1.05) + 0.035));
-  filter: saturate(0.84) contrast(1.07) brightness(1.04) sepia(0.015);
+  transform: scale(calc(var(--teacher-photo-scale, 1) + 0.035));
+  filter: saturate(1.02) contrast(1.04) brightness(1.02);
 }
 
 .teacher-overlay {
