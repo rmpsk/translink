@@ -670,7 +670,7 @@ blockquote {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: saturate(1.06) contrast(1.03);
+  filter: saturate(0.82) contrast(0.98) brightness(1.045);
   -webkit-mask-image: radial-gradient(ellipse 25% 48% at var(--mascot-focus, 38% 52%), #000 0 58%, rgba(0, 0, 0, 0.95) 70%, transparent 100%);
   mask-image: radial-gradient(ellipse 25% 48% at var(--mascot-focus, 38% 52%), #000 0 58%, rgba(0, 0, 0, 0.95) 70%, transparent 100%);
   transition: transform 300ms ease, filter 300ms ease;
@@ -678,7 +678,7 @@ blockquote {
 
 .program-card:hover .program-image img {
   transform: scale(1.035);
-  filter: saturate(1.1) contrast(1.04);
+  filter: saturate(0.88) contrast(1) brightness(1.035);
 }
 
 .program-card:hover .program-image::before {
