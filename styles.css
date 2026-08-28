@@ -307,10 +307,11 @@ blockquote {
 .hero-visual img {
   position: absolute;
   z-index: 3;
-  right: 37px;
-  top: 10px;
-  width: 365px;
-  max-height: 560px;
+  right: -10px;
+  top: 0;
+  width: 660px;
+  max-width: none;
+  max-height: none;
   object-fit: contain;
   object-position: center top;
   filter: drop-shadow(0 24px 18px rgba(7, 28, 61, 0.18));
@@ -320,7 +321,7 @@ blockquote {
   position: absolute;
   z-index: 1;
   right: 8px;
-  bottom: 48px;
+  bottom: 105px;
   width: 470px;
   height: 450px;
   border-radius: 51% 49% 44% 56% / 47% 58% 42% 53%;
@@ -337,14 +338,14 @@ blockquote {
 
 .ring-one {
   right: 45px;
-  bottom: 106px;
+  bottom: 166px;
   width: 385px;
   height: 385px;
 }
 
 .ring-two {
   right: 103px;
-  bottom: 164px;
+  bottom: 224px;
   width: 270px;
   height: 270px;
   border-color: rgba(151, 202, 0, 0.32);
@@ -642,6 +643,17 @@ blockquote {
   background: color-mix(in srgb, var(--program-accent) 8%, white);
 }
 
+.program-image::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: var(--program-art) center / cover no-repeat;
+  filter: saturate(0.58) contrast(0.86) brightness(1.13);
+  transform: scale(1.01);
+  transition: transform 300ms ease, filter 300ms ease;
+}
+
 .program-image::after {
   content: "";
   position: absolute;
@@ -649,18 +661,29 @@ blockquote {
   height: 28%;
   background: linear-gradient(180deg, transparent, rgba(7, 28, 61, 0.05));
   pointer-events: none;
+  z-index: 3;
 }
 
 .program-image img {
+  position: relative;
+  z-index: 2;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  filter: saturate(1.06) contrast(1.03);
+  -webkit-mask-image: radial-gradient(ellipse 25% 48% at var(--mascot-focus, 38% 52%), #000 0 58%, rgba(0, 0, 0, 0.95) 70%, transparent 100%);
+  mask-image: radial-gradient(ellipse 25% 48% at var(--mascot-focus, 38% 52%), #000 0 58%, rgba(0, 0, 0, 0.95) 70%, transparent 100%);
   transition: transform 300ms ease, filter 300ms ease;
 }
 
 .program-card:hover .program-image img {
   transform: scale(1.035);
-  filter: saturate(1.04);
+  filter: saturate(1.1) contrast(1.04);
+}
+
+.program-card:hover .program-image::before {
+  filter: saturate(0.65) contrast(0.89) brightness(1.1);
+  transform: scale(1.035);
 }
 
 .program-content {
@@ -1424,8 +1447,8 @@ blockquote {
   }
 
   .hero-visual img {
-    right: 24px;
-    width: 342px;
+    right: -5px;
+    width: 620px;
   }
 
   .hero-blob {
@@ -1496,9 +1519,9 @@ blockquote {
   }
 
   .hero-visual img {
-    right: 8px;
-    width: 305px;
-    max-height: 470px;
+    right: -15px;
+    width: 520px;
+    max-height: none;
   }
 
   .hero-blob {
@@ -1703,7 +1726,7 @@ blockquote {
     top: 0;
     right: auto;
     left: 50%;
-    width: 270px;
+    width: 520px;
     max-height: 405px;
     transform: translateX(-50%);
   }
@@ -1870,7 +1893,7 @@ blockquote {
   }
 
   .hero-visual img {
-    width: 220px;
+    width: 410px;
     max-height: 325px;
   }
 
@@ -2165,7 +2188,7 @@ blockquote {
   }
 
   .hero-visual img {
-    width: 196px;
+    width: 350px;
     max-height: 290px;
   }
 
